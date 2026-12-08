@@ -88,8 +88,8 @@ suffix if a doc id would otherwise collide (e.g. `-2`).
 
 Write with the Artifact tool's `write_db` action (`set` for a new doc, `update` for
 filling in more detail on an existing one) against the URL above, collection `records`.
-`update` calls on this contract require `if_version` — `read_db get` the doc first if
-you don't already have its current version in hand from this conversation.
+`update` and `delete` calls on this contract require `if_version` — `read_db get` the
+doc first if you don't already have its current version in hand from this conversation.
 
 ## Policy rules — established with the user, don't relitigate
 
@@ -103,6 +103,27 @@ you don't already have its current version in hand from this conversation.
 - **休假天數 is auto-computed by the tool**, not by this skill: every day from
   `returnDate` to `leaveEndDate` inclusive, minus Sundays, minus the debrief day itself
   when it falls in range. See the caveat above about special leave days.
+
+## When a staff member resigns
+
+The user tells you this directly (a short message naming the person and their last
+day), not something to infer from the data. Given a name and a last day:
+
+- **Any trip whose `returnDate` is after the last day is void** — delete that record
+  (`write_db delete`, with `if_version`) and, if a 述職日 reminder was already created
+  for it (`reminderCreated: true`), find and delete the matching Outlook event too
+  (`outlook_calendar_search` by its exact subject text, then `outlook_delete_event`).
+  Don't just leave it with a stale date — a departed employee with an open calendar
+  reminder is exactly the kind of thing this tracker exists to prevent.
+- **A trip already in progress or finished stays** — it's history, not a future
+  obligation, so there's nothing to cancel. Leave its dates alone.
+- **Mark the staff member's remaining (historical) records** so the resignation is
+  visible without cross-referencing anything: append "（已離職）" to `staffName` and
+  add "【已離職，離職日 {date}】" to `note`. This is about keeping the tracker
+  legible later, not about enforcing anything — don't refuse to log a *new* trip
+  screenshot for someone already marked this way; just flag the oddity to the user
+  instead of silently recording it (a trip after a resignation date is more likely a
+  mistaken screenshot than a real one).
 
 ## 述職日 calendar reminder
 
