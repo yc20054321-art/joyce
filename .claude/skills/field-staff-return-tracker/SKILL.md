@@ -78,6 +78,14 @@ contact details are still pending a fuller screenshot. The user has chosen to fo
 these to Claude as soon as they arrive (see "Known gap" below for why) — treat that as
 the normal, expected way this skill receives new trips, not a stopgap.
 
+The same system also sends a「休假申請單 - 主管審核通知」(supervisor-review notice) —
+an earlier stage, before approval, which can still be rejected or changed. The daily
+automated sweep (see "Known gap" below) only acts on 核准通知 (approved) for exactly
+that reason — don't have it record a trip that might not happen. But if the user directly
+points you at a 主管審核通知 (screenshot or message) and asks you to record it anyway,
+that's their call to make, not yours to second-guess: add it, with a note flagging
+"目前仍在主管審核中，尚未正式核准" so it reads as provisional rather than confirmed.
+
 **Doc id:** `{returnDate}-{english-first-name}-{english-last-or-initial}`, lowercase,
 hyphenated (e.g. `2026-10-06-yuffie-yu`). Same staff name + same `returnDate` = update
 the existing doc (it's the same trip, more detail arrived — this is exactly what
