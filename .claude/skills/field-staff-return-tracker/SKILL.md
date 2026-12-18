@@ -11,6 +11,24 @@ when they debrief at the office, and when they head back to site.
 
 **Live tool URL:** https://claude.ai/code/artifact/6d805a94-7fe1-484e-a9b0-a8279cbb5271
 
+## Scope: the user's own team only
+
+This tracker is for the user's own team — 台北業務六處C部 — not every overseas-stationed
+employee at the company. The leave-system notifications and bulletins land in a mailbox
+that also sees company-wide traffic, and at least one email type covers everyone: a
+"【公告】{date range} 派駐人員返台資訊&會議預約" bulletin, sent to all Taipei staff
+(`#TWN_TP_MAKALOT`), tabulating many overseas staff across departments at once — not a
+screenshot the user chose to send. Do not add names from a bulletin like that; it isn't
+a signal that those people belong in this tracker, whoever appears on it. Skip anything
+that isn't either (a) a screenshot or message from the user naming a specific trip, or
+(b) an individual「核准通知」email for a name already in `records` or a new team member
+the user has mentioned. When unsure whether a name is on this team, ask rather than add.
+
+Known team members so far (names accumulate here as new ones show up — keep this list
+updated rather than re-deriving it from `records` each time): 張念平 Louis Zhai, 蔡進平
+Sophie Tsai, 詹沛志 Robert Ch, 鍾絲宇 Sylvia Chu, 陳書偉 Charlotte, 俞邯 Yuffie Yu, 王家恩
+Jamie Wang, 葛昌軒 Ryan Ko, 黃貞珋 Jenny, 陳昱臻 Christine Chen, 王潔恩.
+
 The data lives in that Artifact's shared database (collection `records`), accessed via
 the Artifact tool's `read_db` / `write_db` actions — not by editing any file. A copy of
 the tool's HTML source is kept at `field_staff_return_log.html` in this repo for version
